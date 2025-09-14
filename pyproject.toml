@@ -1,0 +1,13 @@
+[project]
+name = "whisper"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "openai-whisper>=20250625",
+    "aiohttp>=3.12.15",
+    "beautifulsoup4>=4.13.5",
+    "bilibili-api-python>=17.3.0",
+    "selenium>=4.35.0",
+]
