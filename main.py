@@ -18,7 +18,20 @@ for i, mp4_file in enumerate(mp4_files, 1):
     
     # 将识别出的文本内容保存到与视频同名的txt文件中
     with open(mp4_file.with_suffix('.txt'), 'w', encoding='utf-8') as f:
-        f.write(result["text"])
+        
+        # # 1) 写入原始文本
+        # f.write(result["text"])
+
+        # 2) 写入每个段落后加逗号，每5句加个换行
+        # 循环result["segments"]，每个段落后加逗号，每5句加个换行
+        # enumerate 用来给可迭代对象（如列表、元组等）添加索引
+        for i, segment in enumerate(result["segments"]):
+            text = segment['text']
+            # 写入文本并添加逗号
+            f.write(f"{text},")
+            # 每5句添加一个换行符（i从0开始，所以用i+1）
+            if (i + 1) % 5 == 0:
+                f.write("\n")
     
     print(f"✅ 完成: {mp4_file.with_suffix('.txt').name}")
 

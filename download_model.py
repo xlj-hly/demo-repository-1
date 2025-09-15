@@ -1,0 +1,23 @@
+from huggingface_hub import snapshot_download
+
+
+# BAAI/bge-m3 是 HuggingFace Models 上的模型仓库，不是 dataset。
+# 因此 repo_type 应为 "model"（或省略，默认也是 model）。
+# 参数说明：
+# - repo_id: 仓库ID，这里是 "BAAI/bge-m3"
+# - repo_type: 仓库类型，模型应使用 "model"
+# - cache_dir: 本地缓存目录
+# - local_dir: 本地落地目录（扁平化存放文件，便于本地直接加载）
+# - local_dir_use_symlinks: 是否用符号链接，False 兼容性更好
+# - resume_download: 支持断点续传
+# 访问私有或限流资源时，请通过环境变量 HUGGINGFACE_HUB_TOKEN 登录，不要把 token 写进代码。
+
+snapshot_download(
+    repo_id="BAAI/bge-m3",                # 仓库ID，bge-m3 向量模型
+    repo_type="model",                    # 模型仓库
+    local_dir="./BAAI/bge-m3",            # 本地落地目录（非 cache 结构）
+    cache_dir="./cache/BAAI/bge-m3",
+    local_dir_use_symlinks=False,           # 不用符号链接，直接复制
+    resume_download=True,                    # 支持断点续传
+    token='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'  
+)
