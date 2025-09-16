@@ -8,3 +8,13 @@ wheels/
 
 # Virtual environments
 .venv
+
+downloads/
+*.mp4
+*.mp3
+model/
+BAAI/
+cache/
+vector_db_1/
+artifacts/
+vector_db/

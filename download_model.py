@@ -12,11 +12,31 @@ from huggingface_hub import snapshot_download
 # - resume_download: 支持断点续传
 # 访问私有或限流资源时，请通过环境变量 HUGGINGFACE_HUB_TOKEN 登录，不要把 token 写进代码。
 
+# snapshot_download(
+#     repo_id="BAAI/bge-m3",                # 仓库ID，bge-m3 向量模型
+#     repo_type="model",                    # 模型仓库
+#     local_dir="./model/BAAI/bge-m3",            # 本地落地目录（非 cache 结构）
+#     cache_dir="./cache/BAAI/bge-m3",
+#     local_dir_use_symlinks=False,           # 不用符号链接，直接复制
+#     resume_download=True,                    # 支持断点续传
+#     token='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'  
+# )
+
+# snapshot_download(
+#     repo_id="Qwen/Qwen2.5-3B",                # 仓库ID，bge-m3 向量模型
+#     repo_type="model",                    # 模型仓库
+#     local_dir="./model/Qwen/Qwen2.5-3B",            # 本地落地目录（非 cache 结构）
+#     cache_dir="./cache/Qwen/Qwen2.5-3B",
+#     local_dir_use_symlinks=False,           # 不用符号链接，直接复制
+#     resume_download=True,                    # 支持断点续传
+#     token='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'  
+# )
+
 snapshot_download(
-    repo_id="BAAI/bge-m3",                # 仓库ID，bge-m3 向量模型
+    repo_id="Systran/faster-whisper-medium",                # 仓库ID，bge-m3 向量模型
     repo_type="model",                    # 模型仓库
-    local_dir="./BAAI/bge-m3",            # 本地落地目录（非 cache 结构）
-    cache_dir="./cache/BAAI/bge-m3",
+    local_dir="./model/faster-whisper/faster-whisper-medium",            # 本地落地目录（非 cache 结构）
+    cache_dir="./cache/faster-whisper/faster-whisper-medium",
     local_dir_use_symlinks=False,           # 不用符号链接，直接复制
     resume_download=True,                    # 支持断点续传
     token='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'  
