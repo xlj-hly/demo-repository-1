@@ -221,14 +221,26 @@ def write_to_file(file_path: str, content: str):
         f.write(content.replace("\\n", "\n"))
     return "写入成功"
 
+def append_memory(file_path: str, content: str) -> str:
+    """ 追加写入记忆到文件（不存在则创建） """
+    # 确保父目录存在
+    os.makedirs(os.path.dirname(file_path), exist_ok=True) if os.path.dirname(file_path) else None
+    with open(file_path, "a", encoding="utf-8") as f:
+        f.write(content)
+        if not content.endswith("\n"):
+            f.write("\n")
+    return "记忆已追加"
+
 def run_terminal_command(command):
     """ 运行终端命令 """
+    encoding = 'gbk' if platform.system() == 'Windows' else 'utf-8'
     run_result = subprocess.run(
         command,
         shell=True,
         capture_output=True,
         text=True,
-        encoding='utf-8'
+        encoding=encoding,
+        errors='ignore'
     )
     return run_result.stdout if run_result.returncode == 0 else run_result.stderr
 
@@ -248,20 +260,41 @@ def stream_response(response):
 @click.command() # 使用 click 装饰器，将 run 方法转换为命令行接口
 @click.argument(
     'project_directory', # 项目目录
+    required=False,
     type=click.Path(exists=True, file_okay=False, dir_okay=True), # 检查项目目录是否存在
 ) # 项目目录参数
-def main(project_directory: str):
+def main(project_directory: str | None = None):
     """ 主函数 """
+    if project_directory is None:
+        project_directory = os.getcwd()
     project_directory = os.path.abspath(project_directory)
 
-    tools = [read_file, write_to_file, run_terminal_command]
+    tools = [read_file, write_to_file, append_memory, run_terminal_command]
     
     agent = ReActAgent(tools, "Qwen/Qwen2.5-Coder-32B-Instruct", project_directory)
-    
-    question = input("\033[48;5;212m\033[38;5;16m 请输入你的问题: \033[0m ")
-
-    final_answer = agent.run(question)
-    print(final_answer)
+    while True:
+        try:
+            question = input("\033[48;5;212m\033[38;5;16m 请输入你的问题: \033[0m ")
+            if not question.strip():
+                continue
+            if question.strip().lower() in ("exit", "quit", "q"):
+                print("已退出")
+                break
+            final_answer = agent.run(question)
+            print(final_answer)
+            # 自动写入记忆到当前目录 conversation_history.txt
+            memory_path = os.path.join(project_directory, "conversation_history.txt")
+            try:
+                append_memory(
+                    memory_path,
+                    f"Q: {question}\nA: {final_answer}\n---"
+                )
+            except Exception:
+                # 忽略记忆写入异常，不影响主流程
+                pass
+        except KeyboardInterrupt:
+            print("\n已退出")
+            break
 
 
 if __name__ == "__main__":
