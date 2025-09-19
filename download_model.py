@@ -1,4 +1,8 @@
 from huggingface_hub import snapshot_download
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
 
 
 # BAAI/bge-m3 是 HuggingFace Models 上的模型仓库，不是 dataset。
@@ -19,7 +23,7 @@ from huggingface_hub import snapshot_download
 #     cache_dir="./cache/BAAI/bge-m3",
 #     local_dir_use_symlinks=False,           # 不用符号链接，直接复制
 #     resume_download=True,                    # 支持断点续传
-#     token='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'  
+#     token=os.getenv("HUGGINGFACE_HUB_TOKEN")  
 # )
 
 # snapshot_download(
@@ -29,7 +33,7 @@ from huggingface_hub import snapshot_download
 #     cache_dir="./cache/Qwen/Qwen2.5-3B",
 #     local_dir_use_symlinks=False,           # 不用符号链接，直接复制
 #     resume_download=True,                    # 支持断点续传
-#     token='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'  
+#     token=os.getenv("HUGGINGFACE_HUB_TOKEN")  
 # )
 
 snapshot_download(
@@ -39,5 +43,5 @@ snapshot_download(
     cache_dir="./cache/faster-whisper/faster-whisper-medium",
     local_dir_use_symlinks=False,           # 不用符号链接，直接复制
     resume_download=True,                    # 支持断点续传
-    token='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'  
+    token=os.getenv("HUGGINGFACE_HUB_TOKEN") 
 )

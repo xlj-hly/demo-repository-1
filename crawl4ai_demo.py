@@ -1,5 +1,6 @@
 import asyncio
 import base64
+import os
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -7,9 +8,12 @@ from crawl4ai import AsyncWebCrawler
 from crawl4ai.async_configs import BrowserConfig, CrawlerRunConfig
 from crawl4ai.markdown_generation_strategy import DefaultMarkdownGenerator
 from openai import OpenAI
+from dotenv import load_dotenv
+
+load_dotenv()
 
 client = OpenAI(
-    api_key="sk-e1fede68aa2546fcb955651d510b3205",
+    api_key=os.getenv("QWEN_API_KEY"),
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
 
